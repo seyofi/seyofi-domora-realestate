@@ -87,12 +87,17 @@ html[lang="ar"] { --head: 'Markazi Text', 'Cormorant Garamond', Georgia, serif; 
 .why-grid h3 { font-size: 1.1rem; margin-bottom: 8px; }
 .why-grid p { color: var(--muted); font-size: .94rem; }
 
-/* build CTA: elegant, centered, single offer */
-.build { background: var(--soft); border: 1px solid var(--line); padding: clamp(32px, 6vw, 56px); text-align: center; border-radius: var(--radius); }
+/* build CTA: text + a live interactive-3D demo of our own capability */
+.build { background: var(--soft); border: 1px solid var(--line); padding: clamp(32px, 6vw, 56px); border-radius: var(--radius); }
 .build h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
 .build .price-tag { font-family: var(--head); font-style: italic; font-size: 1.3rem; color: var(--accent); margin: 14px 0 22px; }
-.build .cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+.build .cta { display: flex; flex-wrap: wrap; gap: 14px; }
 .build .btn.ghost { background: transparent; border: 1px solid var(--ink); color: var(--ink); }
+.build-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(28px, 5vw, 56px); align-items: center; text-align: start; }
+.build-grid .build-text .cta { justify-content: flex-start; }
+.build-scene-box { aspect-ratio: 4/3; border-radius: calc(var(--radius) + 10px); overflow: hidden; background: var(--night); }
+.scene-caption { margin-top: 12px; font-size: .86rem; color: var(--muted); text-align: center; }
+@media (max-width: 780px) { .build-grid { grid-template-columns: 1fr; text-align: center; } .build-grid .build-text .cta { justify-content: center; } }
 
 /* faq: simple, quiet */
 .faq-list { margin-top: 28px; border-top: 1px solid var(--line); }
