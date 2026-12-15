@@ -10,6 +10,12 @@
 <link rel="stylesheet" href="kit/fonts/fonts.css">
 <link rel="stylesheet" href="kit/base.css">
 <link rel="stylesheet" href="theme.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+} }
+</script>
 </head>
 <body>
 <header class="top">
@@ -160,7 +166,7 @@
         </div>
         <div class="build-scene">
           <div class="scene build-scene-box" aria-hidden="true">
-            <canvas data-scene="skyline" data-colors="#11161D,#F0E4CC,#0B0E13,#B68D4C"></canvas>
+            <div id="three-skyline" class="three-skyline" data-colors="#11161D,#F0E4CC,#B68D4C,#171D26"></div>
             <svg class="scene-fallback" viewBox="0 0 400 140" role="img" aria-label="Interactive 3D skyline">
               <rect x="40" y="70" width="30" height="70" fill="#11161D"/>
               <rect x="90" y="40" width="34" height="100" fill="#11161D"/>
@@ -169,7 +175,7 @@
               <rect x="270" y="78" width="30" height="62" fill="#11161D"/>
             </svg>
           </div>
-          <p class="scene-caption" data-ar="ثلاثي الأبعاد وتفاعلي بالكامل — مرسوم بالكود، يتحرك مع مؤشرك">Fully interactive 3D — written in code, it moves with your cursor</p>
+          <p class="scene-caption" data-ar="ثلاثي الأبعاد وتفاعلي بالكامل بـThree.js — اسحب لتدويره">Fully interactive 3D, built with Three.js — drag to rotate</p>
         </div>
       </div>
     </div>
@@ -211,10 +217,10 @@
 </footer>
 
 <script src="kit/kit.js"></script>
-<script src="kit/scene.js"></script>
 <script src="kit/i18n.js"></script>
 <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
 <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
 <script src="kit/motion.js"></script>
+<script type="module" src="kit/three-skyline.js"></script>
 </body>
 </html>
