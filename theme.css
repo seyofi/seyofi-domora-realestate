@@ -1,10 +1,16 @@
-/* Domora: warm sand + navy + brass, spacious luxury real-estate editorial. */
+/* Domora: warm sand + navy + brass, real-photography luxury real-estate editorial. */
 :root {
   --bg: #FAF6EF; --ink: #1B2430; --muted: #6B6355; --brand: #1B2430; --on-brand: #fff;
   --accent: #B68D4C; --on-accent: #1B2430; --soft: #F0E8D8; --line: rgba(27, 36, 48, .14);
-  --head: 'Markazi Text', 'Cormorant Garamond', Georgia, serif; --night: #11161D; --radius: 2px;
+  --head: 'Playfair Display', 'Cormorant Garamond', Georgia, serif; --night: #11161D; --radius: 2px;
 }
+html[lang="ar"] { --head: 'Markazi Text', 'Cormorant Garamond', Georgia, serif; }
 .wordmark { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; }
+
+/* language toggle */
+.langsw { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--line); border-radius: 999px; padding: 3px; margin-inline-end: 6px; }
+.langsw button { border: none; background: none; font: 600 .8rem 'Jost', sans-serif; letter-spacing: .04em; padding: 7px 13px; border-radius: 999px; cursor: pointer; color: var(--muted); }
+.langsw button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 
 /* top: minimal, no heavy nav */
 .top { background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -14,22 +20,55 @@
 .top .btn { border-color: var(--ink); color: var(--ink); background: transparent; }
 .top .btn:hover { background: var(--ink); color: #fff; }
 
-/* hero: spacious centered, skyline as a wide letterboxed banner below the headline */
-.hero { background: var(--bg); padding-block: clamp(50px, 8vw, 90px) 0; text-align: center; }
-.hero .wrap { max-width: 820px; }
-.eyebrow { display: block; font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--accent); font-size: 1.1rem; margin-bottom: 14px; }
-.hero h1 { font-size: clamp(2.4rem, 5.5vw, 4rem); font-weight: 600; line-height: 1.18; color: var(--ink); }
-.hero p { margin: 22px auto 0; max-width: 54ch; color: var(--muted); font-size: 1.12rem; }
-.hero .cta { display: flex; justify-content: center; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
-.hero .btn.outline { background: transparent; border: 1px solid var(--ink); color: var(--ink); }
-.hero-banner { width: 100%; height: clamp(160px, 24vw, 280px); margin-top: 48px; position: relative; overflow: hidden; }
-.hero-banner canvas, .hero-banner svg { width: 100%; height: 100%; }
-.hero-banner::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--bg) 0%, transparent 18%); pointer-events: none; z-index: 1; }
+/* hero: real photograph, floating glass stat chips (no icons, no drawn scene) */
+.hero { background: var(--night); }
+.hero-photo { position: relative; min-height: clamp(460px, 78vh, 760px); overflow: hidden; }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-photo::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,14,19,.72) 0%, rgba(11,14,19,.38) 32%, rgba(11,14,19,.2) 58%, rgba(11,14,19,.78) 100%); }
+.hero-inner { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(90px, 14vw, 140px) 40px; }
+.eyebrow { display: block; font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--accent); font-size: 1.15rem; margin-bottom: 16px; }
+.hero h1 { color: #fff; font-size: clamp(2.5rem, 6vw, 4.4rem); font-weight: 600; line-height: 1.12; max-width: 14ch; }
+.hero p { margin: 22px 0 0; max-width: 46ch; color: #E7E2D6; font-size: 1.14rem; }
+.hero .cta { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+.hero .btn.outline { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.5); color: #fff; backdrop-filter: blur(6px); }
 
-/* one huge centered stat, not a 4-item grid */
-.pull-stat { background: var(--night); color: #fff; text-align: center; padding-block: clamp(44px, 7vw, 72px); }
-.pull-stat strong { display: block; font: 600 clamp(3rem, 9vw, 5.5rem) var(--head); color: var(--accent); line-height: 1; direction: ltr; unicode-bidi: isolate; }
-.pull-stat span { display: block; margin-top: 10px; color: #D8D2C4; font-size: 1.05rem; }
+/* floating glass stat chips over the hero photo */
+.hero-chips { position: absolute; z-index: 2; inset-inline-end: clamp(16px, 4vw, 48px); bottom: clamp(16px, 4vw, 48px); display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+.chip { background: rgba(17, 22, 29, .55); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(10px); border-radius: 14px; padding: 12px 18px; text-align: end; min-width: 168px; }
+.chip strong { display: block; font-family: var(--head); font-size: 1.5rem; color: var(--accent); line-height: 1; direction: ltr; unicode-bidi: isolate; }
+.chip span { display: block; margin-top: 4px; font-size: .78rem; color: #D8D2C4; }
+@media (max-width: 620px) { .hero-chips { position: static; flex-direction: row; flex-wrap: wrap; margin-top: 26px; } .chip { min-width: 0; flex: 1 1 140px; text-align: start; } }
+
+/* one huge centered stat strip, not a 4-item icon grid */
+.pull-stat { background: var(--soft); text-align: center; padding-block: clamp(36px, 6vw, 56px); border-bottom: 1px solid var(--line); }
+.pull-stat .wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(28px, 6vw, 72px); }
+.pull-stat .stat strong { display: block; font: 600 clamp(1.8rem, 4vw, 2.6rem) var(--head); color: var(--ink); line-height: 1; direction: ltr; unicode-bidi: isolate; }
+.pull-stat .stat span { display: block; margin-top: 6px; color: var(--muted); font-size: .92rem; }
+
+/* about: two columns, text + real interior photograph (AAKRITI pattern) */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 72px); align-items: center; }
+.about-grid figure { border-radius: var(--radius); overflow: hidden; }
+.about-grid img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4/3; }
+.about-grid .label { display: block; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; font-family: 'Jost', sans-serif; }
+.about-grid h2 { margin-bottom: 18px; }
+.about-grid p.lead { color: var(--muted); font-size: 1.08rem; margin-bottom: 26px; }
+.about-points { list-style: none; display: grid; gap: 18px; }
+.about-points li { border-top: 2px solid var(--accent); padding-top: 12px; }
+.about-points h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.about-points p { color: var(--muted); font-size: .92rem; }
+@media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } .about-grid figure { order: -1; } }
+
+/* property types: real photographs, not icon cards (Metro Realty "explore by type" pattern) */
+.ptype-grid { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 40px; }
+.ptype-grid a { display: block; position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 5/4; text-decoration: none; }
+.ptype-grid img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease, ease); }
+.ptype-grid a:hover img { transform: scale(1.05); }
+.ptype-grid::before { content: none; }
+.ptype-grid a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(11,14,19,.82) 100%); }
+.ptype-card-text { position: absolute; inset-inline: 0; bottom: 0; z-index: 2; padding: 22px; color: #fff; }
+.ptype-card-text .range { display: block; font-family: var(--head); color: var(--accent); font-size: 1.05rem; margin-top: 4px; }
+.ptype-card-text h3 { color: #fff; font-size: 1.3rem; }
+@media (max-width: 640px) { .ptype-grid { grid-template-columns: 1fr; } }
 
 /* featured areas: vertical editorial list, not cards */
 .area-list { list-style: none; margin-top: 40px; border-top: 1px solid var(--line); }
@@ -37,7 +76,7 @@
 .area-row .num { font-family: var(--head); font-style: italic; color: var(--accent); font-size: 1.3rem; }
 .area-row h3 { font-size: 1.35rem; font-weight: 600; }
 .area-row p { color: var(--muted); font-size: .95rem; margin-top: 4px; }
-.area-row .range { font-family: var(--head); font-size: 1.1rem; color: var(--ink); white-space: nowrap; }
+.area-row .range { font-family: var(--head); font-size: 1.1rem; color: var(--ink); white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
 @media (max-width: 640px) { .area-row { grid-template-columns: auto 1fr; } .area-row .range { grid-column: 2; } }
 
 /* why: plain 3-col text, small-caps labels (not numbered, not icon cards) */
