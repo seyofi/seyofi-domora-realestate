@@ -23,7 +23,7 @@ html[lang="ar"] { --head: 'Markazi Text', 'Cormorant Garamond', Georgia, serif; 
 /* hero: real photograph, floating glass stat chips (no icons, no drawn scene) */
 .hero { background: var(--night); }
 .hero-photo { position: relative; min-height: clamp(460px, 78vh, 760px); overflow: hidden; }
-.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-photo img { position: absolute; inset-inline: 0; top: -9%; width: 100%; height: 118%; object-fit: cover; will-change: transform; }
 .hero-photo::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,14,19,.72) 0%, rgba(11,14,19,.38) 32%, rgba(11,14,19,.2) 58%, rgba(11,14,19,.78) 100%); }
 .hero-inner { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(90px, 14vw, 140px) 40px; }
 .eyebrow { display: block; font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--accent); font-size: 1.15rem; margin-bottom: 16px; }
