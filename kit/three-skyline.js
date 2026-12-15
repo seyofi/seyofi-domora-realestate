@@ -6,6 +6,7 @@
    Visibility-gated and paused under prefers-reduced-motion / tab-hidden. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 (function () {
   'use strict';
@@ -49,22 +50,16 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
   ground.rotation.x = -Math.PI / 2;
   scene.add(ground);
 
+  /* detailed tower cluster modeled in Blender (window/floor-band bakes,
+     podiums, rooftop parapets) — see kit/models/skyline.glb. Built at 10x
+     scale in Blender for comfortable units; scaled back down here. */
   var towers = new THREE.Group();
-  var layout = [
-    { x: -0.38, w: 0.13, h: 0.40, accent: false },
-    { x: -0.19, w: 0.15, h: 0.66, accent: false },
-    { x: 0.00, w: 0.14, h: 0.94, accent: true },
-    { x: 0.19, w: 0.15, h: 0.56, accent: false },
-    { x: 0.38, w: 0.13, h: 0.34, accent: false }
-  ];
-  var bodyMat = new THREE.MeshStandardMaterial({ color: NIGHT, roughness: 0.55, metalness: 0.25 });
-  var accentMat = new THREE.MeshStandardMaterial({ color: ACCENT, roughness: 0.32, metalness: 0.65 });
-  layout.forEach(function (t) {
-    var mesh = new THREE.Mesh(new THREE.BoxGeometry(t.w, t.h, t.w), t.accent ? accentMat : bodyMat);
-    mesh.position.set(t.x, t.h / 2, 0);
-    towers.add(mesh);
-  });
   scene.add(towers);
+  new GLTFLoader().load('kit/models/skyline.glb', function (gltf) {
+    gltf.scene.scale.setScalar(0.1);
+    towers.add(gltf.scene);
+    if (!visible) renderer.render(scene, camera);
+  });
 
   function size() {
     var w = host.clientWidth, h = host.clientHeight;
